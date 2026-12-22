@@ -1,0 +1,8 @@
+# Originals stay on your Mac; only web-ready copies are published
+source/
+assets/IMG_*
+assets/images/why me */
+# Old template placeholders (AI-generated, unused)
+assets/[1-9].jpg
+assets/portrait.jpg
+.DS_Store
