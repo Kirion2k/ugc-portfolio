@@ -49,8 +49,8 @@ Open http://localhost:8765. Add `?mode=production` to see exactly what the live 
 - [ ] `partners`, `testimonials`
 
 **Launch**
-- [ ] `mode: "production"`
-- [ ] Domain: set `siteUrl`. In `index.html` `<head>`, add `<link rel="canonical">`, `og:url` and `og:image` using absolute URLs.
+- [x] `mode: "production"` (add `?mode=preview` to the URL to see placeholders while editing)
+- [x] Live at https://kirion2k.github.io/ugc-portfolio/ (canonical, og:url and og:image in `index.html` point there; share image is `assets/images/og.jpg`). If you move to a custom domain, update those tags and `siteUrl`.
 - [ ] Optional: delete the old AI-generated placeholder images `assets/1.jpg`–`9.jpg` and `assets/portrait.jpg`. Nothing uses them.
 
 ## Adding or swapping a video
@@ -70,6 +70,15 @@ The six current reels were downloaded from your public Instagram and re-encoded 
 
 Safety nets: in production a tile only shows if it has a video. A tile whose file is missing on the server hides itself, a missing thumbnail falls back to a typeset tile, and a video that fails to load shows a message in the player.
 
-## Deploying
+## Publishing changes
 
-It's a static site: upload the folder (everything except `source/` and the original `assets/IMG_*` photos) to Netlify, Vercel, Cloudflare Pages or GitHub Pages. There's no build step. Nothing has been deployed.
+The site is hosted on GitHub Pages from https://github.com/Kirion2k/ugc-portfolio (branch `main`). After editing:
+
+```sh
+cd ~/UGC-Portfolio
+git add -A
+git commit -m "Update portfolio"
+git push
+```
+
+GitHub rebuilds the site in about a minute. `.gitignore` keeps `source/` (original videos), the original photos (`assets/IMG_*`, `assets/images/why me /`) and the old placeholder images off GitHub.
